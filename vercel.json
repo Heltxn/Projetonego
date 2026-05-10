@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!.*\\.).*)",
       "destination": "/index.html"
     }
   ],
@@ -11,7 +11,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https: blob: data:; worker-src 'self' blob:;"
+          "value": "default-src 'self' https: blob: data: 'unsafe-inline' 'unsafe-eval'; script-src 'self' https: blob: data: 'unsafe-inline' 'unsafe-eval'; script-src-elem 'self' https: blob: data: 'unsafe-inline' 'unsafe-eval'; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:; img-src 'self' https: blob: data:; connect-src 'self' https: blob: data: 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:;"
         }
       ]
     }
